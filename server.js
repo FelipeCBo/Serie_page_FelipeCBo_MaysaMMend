@@ -178,8 +178,9 @@ async function iniciarServidor() {
         console.log('Conexão com MySQL realizada com sucesso!');
         conexao.release();
 
-        app.listen(3000, () => {
-            console.log('Mafe rodando em http://localhost:3000');
+        const PORT = process.env.PORT || 3000;
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`Mafe rodando na porta ${PORT}`);
         });
 
     } catch (erro) {
