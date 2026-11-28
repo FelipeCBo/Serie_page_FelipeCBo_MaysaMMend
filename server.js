@@ -168,26 +168,23 @@ app.post('/api/avaliacoes', async (req, res) => {
 });
 
 // ==========================================
-// Inicia servidor (ajustado para a nuvem)
+// Inicia servidor
 // ==========================================
 
 async function iniciarServidor() {
     try {
-        // Tenta conectar, mas não impede o servidor de subir se falhar
         const conexao = await pool.getConnection();
-        console.log('✅ Conexão com MySQL realizada com sucesso!');
-        conexao.release();
-    } catch (erro) {
-        console.error('⚠️ AVISO: Erro ao conectar com MySQL na inicialização.');
-        console.error('Detalhe do erro:', erro.message);
-        console.error('O servidor vai subir mesmo assim. As rotas vão tentar reconectar.');
-    }
 
-    // O Railway define a porta na variável PORT. O "0.0.0.0" é OBRIGATÓRIO para aceitar conexões externas.
-    const PORT = process.env.PORT || 3000;
-    app.listen(PORT, "0.0.0.0", () => {
-        console.log(`🚀 Mafe rodando na porta ${PORT}`);
-    });
+        console.log('Conexão com MySQL realizada com sucesso!');
+        conexao.release();
+
+        app.listen(3000, () => {
+            console.log('Mafe rodando em http://localhost:3000');
+        });
+
+    } catch (erro) {
+        console.error('Erro ao conectar com MySQL:', erro.message);
+    }
 }
 
 iniciarServidor();
